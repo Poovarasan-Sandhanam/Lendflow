@@ -55,9 +55,9 @@ import com.lendflow.core.designsystem.theme.LendFlowTheme
 import com.lendflow.core.designsystem.theme.Spacing
 import com.lendflow.core.model.Loan
 import com.lendflow.core.model.LoanStatus
+import com.lendflow.core.ui.TransactionRow
 import com.lendflow.core.ui.asDayMonth
 import com.lendflow.core.ui.asMoney
-import com.lendflow.feature.activity.TransactionRow
 import java.time.temporal.ChronoUnit
 
 // Reads SampleData directly until Phase 2 introduces a ViewModel and repository.

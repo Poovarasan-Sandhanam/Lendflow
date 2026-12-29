@@ -2,21 +2,39 @@
 
 This document records what is **implemented** and, separately, the **target** the later phases move toward.
 
-## Implemented (Phase 0)
+## Implemented
 
 ```text
-MainActivity (single Activity, enableEdgeToEdge)
+MainActivity (enableEdgeToEdge)
  └── LendFlowTheme (Material 3, fixed brand colours, light + dark)
       └── LendFlowNavDisplay (Navigation 3)
-           ├── DashboardRoute  → DashboardScreen(onOpenCalculator)
-           └── CalculatorRoute → CalculatorScreen(onBack)
+           ├── WelcomeRoute → SignInRoute
+           ├── MainRoute → MainShell (bottom bar: Home, Loans, Activity, Account)
+           ├── LoanDetailRoute(loanId), MakePaymentRoute(loanId)
+           ├── CalculatorRoute → ApplyRoute(amount, termMonths)
+           └── NotificationsRoute
+
+ReactNativeActivity (opened from Account; JavaScript in index.js and rn/)
 ```
 
-- **Single Activity.** Every screen is a composable. The Activity only sets the theme and hosts navigation.
+All screens read synthetic data from `core/data/SampleData`. There are no ViewModels, network or
+database yet, and form state lives in the composables.
+
+| Package | Holds | May import |
+|---|---|---|
+| `navigation` | Routes, back stack, bottom-bar shell | `feature`, `core` |
+| `feature/*` | One package per product area | `core`, never another feature |
+| `core/designsystem` | Theme and components that know nothing about loans | Compose only |
+| `core/ui` | Formatting and components that render a `core/model` type | `core/model`, `core/designsystem` |
+| `core/data` | Sample data, until Phase 2 | `core/model` |
+| `core/model` | UI models and the repayment formula | Kotlin and `java.time` only |
+
+- **One Compose Activity.** Every Compose screen is a composable inside `MainActivity`, which only sets the
+  theme and hosts navigation. The React Native demo has its own Activity. See [ADR 0004](ADR/0004-embedded-react-native.md).
 - **Navigation 3.** The back stack is an observable `List<NavKey>` that we own
   (`rememberNavBackStack`). Routes are `@Serializable`, so the stack survives configuration
   changes *and* process death. See [ADR 0003](ADR/0003-navigation-3.md).
-- **Screens take lambdas, not navigators.** `DashboardScreen(onOpenCalculator = …)` knows nothing about
+- **Screens take lambdas, not navigators.** `LoanDetailScreen(onMakePayment = …)` knows nothing about
   routes or back stacks. That keeps screens previewable and testable in isolation, and keeps
   navigation independent of data access.
 - **Theme.** Dynamic colour is deliberately off, so the brand looks the same on every device.

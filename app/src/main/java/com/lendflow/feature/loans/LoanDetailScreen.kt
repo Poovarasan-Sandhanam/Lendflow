@@ -5,11 +5,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -34,16 +34,16 @@ import com.lendflow.core.designsystem.component.InkHero
 import com.lendflow.core.designsystem.component.LendFlowCard
 import com.lendflow.core.designsystem.component.PrimaryButton
 import com.lendflow.core.designsystem.component.ProgressBar
-import com.lendflow.core.designsystem.component.SectionHeader
 import com.lendflow.core.designsystem.component.SecondaryButton
+import com.lendflow.core.designsystem.component.SectionHeader
 import com.lendflow.core.designsystem.component.StatusBarScrim
 import com.lendflow.core.designsystem.theme.BrandColors
 import com.lendflow.core.designsystem.theme.LendFlowTheme
 import com.lendflow.core.designsystem.theme.Spacing
 import com.lendflow.core.model.LoanStatus
+import com.lendflow.core.ui.TransactionRow
 import com.lendflow.core.ui.asMoney
 import com.lendflow.core.ui.asShortDate
-import com.lendflow.feature.activity.TransactionRow
 
 @Composable
 fun LoanDetailScreen(

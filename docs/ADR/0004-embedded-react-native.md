@@ -1,6 +1,6 @@
 # ADR 0004: Embed React Native for one demo screen
 
-- **Status:** Proposed (on the `feature/react-native` branch)
+- **Status:** Accepted
 - **Date:** 2026-12-28
 
 ## Context

@@ -11,6 +11,8 @@ learning project for moving from React Native to native Android.
 | Phase | Scope | Status |
 |---|---|---|
 | 0 | Toolchain, project skeleton, theme, navigation, docs | ✅ Done |
+| – | Compose UI for all screens, on sample data | ✅ Done |
+| – | Embedded React Native demo screen | ✅ Done |
 | 1 | Loan calculator (pure Kotlin domain + ViewModel + tests) | Planned |
 | 2 | Retrofit + Room, offline-first dashboard | Planned |
 | 3 | Hilt dependency injection | Planned |
@@ -85,7 +87,7 @@ app/src/main/java/com/lendflow/
 │   ├── designsystem/      # theme (ink/indigo/mint palette), shared components
 │   ├── model/             # UI models + repayment formula
 │   ├── data/              # SampleData: synthetic data until Phase 2
-│   └── ui/                # money and date formatting
+│   └── ui/                # money and date formatting, TransactionRow
 └── feature/
     ├── onboarding/        # welcome carousel, passcode sign-in
     ├── dashboard/         # Home tab
@@ -96,8 +98,11 @@ app/src/main/java/com/lendflow/
     ├── apply/             # 3-step application + decision
     ├── payment/           # make a payment / overpay
     ├── notifications/
-    └── reactnative/       # Activity hosting the React Native demo (JS in index.js and rn/)
+    └── reactnative/       # Activity hosting the React Native demo
 ```
+
+The React Native side lives at the repo root: `index.js` (entry point), `rn/` (screens), and the
+Metro, Babel and CLI config files, which their tools expect to find there.
 
 ### Navigation map
 
