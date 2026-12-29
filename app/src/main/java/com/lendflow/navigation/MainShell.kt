@@ -49,6 +49,7 @@ fun MainShell(
     onMakePayment: (String) -> Unit,
     onOpenNotifications: () -> Unit,
     onSignOut: () -> Unit,
+    onOpenReactNative: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var tab by rememberSaveable { mutableStateOf(TopLevelTab.Home) }
@@ -95,7 +96,10 @@ fun MainShell(
                     )
                     TopLevelTab.Loans -> LoansScreen(onOpenLoan = onOpenLoan, onNewLoan = onOpenCalculator)
                     TopLevelTab.Activity -> ActivityScreen()
-                    TopLevelTab.Account -> AccountScreen(onSignOut = onSignOut)
+                    TopLevelTab.Account -> AccountScreen(
+                        onSignOut = onSignOut,
+                        onOpenReactNative = onOpenReactNative,
+                    )
                 }
             }
         }

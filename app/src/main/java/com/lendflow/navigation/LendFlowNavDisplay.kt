@@ -1,5 +1,6 @@
 package com.lendflow.navigation
 
+import android.content.Intent
 import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.slideInHorizontally
@@ -7,6 +8,7 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
@@ -18,6 +20,7 @@ import com.lendflow.feature.notifications.NotificationsScreen
 import com.lendflow.feature.onboarding.SignInScreen
 import com.lendflow.feature.onboarding.WelcomeScreen
 import com.lendflow.feature.payment.MakePaymentScreen
+import com.lendflow.feature.reactnative.ReactNativeActivity
 
 private const val SLIDE_MILLIS = 350
 
@@ -38,6 +41,7 @@ private val popTransition: ContentTransform =
 @Composable
 fun LendFlowNavDisplay(modifier: Modifier = Modifier) {
     val backStack = rememberNavBackStack(WelcomeRoute)
+    val context = LocalContext.current
     val back: () -> Unit = { backStack.removeLastOrNull() }
 
     NavDisplay(
@@ -65,6 +69,10 @@ fun LendFlowNavDisplay(modifier: Modifier = Modifier) {
                     onMakePayment = { backStack.add(MakePaymentRoute(it)) },
                     onOpenNotifications = { backStack.add(NotificationsRoute) },
                     onSignOut = { backStack.resetTo(WelcomeRoute) },
+                    // React Native runs in its own Activity, so it isn't an entry on this back stack.
+                    onOpenReactNative = {
+                        context.startActivity(Intent(context, ReactNativeActivity::class.java))
+                    },
                 )
             }
             entry<LoanDetailRoute> { route ->
