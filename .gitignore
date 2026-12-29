@@ -1,23 +1,56 @@
+# --- Sensitive: must never be committed (this repository is public) ---
+
+# Signing material
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+keystore.properties
+signing.properties
+
+# Environment files, API keys and service credentials
+.env
+.env.*
+!.env.example
+secrets.properties
+google-services.json
+*service-account*.json
+.netrc
+
+# Machine-specific paths and settings
+local.properties
+
+# --- Build output and caches ---
 .gradle/
 .kotlin/
 build/
-local.properties
-.idea/
-*.iml
-.DS_Store
-captures/
 .externalNativeBuild/
 .cxx/
-node_modules/
-# Signing material must never be committed.
-*.jks
-*.keystore
-keystore.properties
-# Built artifacts, release output and debugging dumps.
+/app/release/
 *.apk
 *.aab
 *.ap_
-/app/release/
-*.hprof
+
+# --- React Native / Node ---
+node_modules/
+.metro-health-check*
+*.jsbundle
+*.tsbuildinfo
+
+# --- Logs, dumps and captures (may contain user data) ---
 *.log
+*.hprof
+captures/
 .navigation/
+
+# --- Editors and operating systems ---
+.idea/
+*.iml
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+# macOS metadata companions, created on exFAT drives
+._*
