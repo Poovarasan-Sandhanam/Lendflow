@@ -43,6 +43,7 @@ import com.lendflow.core.designsystem.theme.Spacing
 @Composable
 fun AccountScreen(
     onSignOut: () -> Unit,
+    onOpenReactNative: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val customer = SampleData.customer
@@ -111,6 +112,8 @@ fun AccountScreen(
                     ListRow("Help centre", icon = R.drawable.ic_help, onClick = {})
                     GroupDivider()
                     ListRow("About LendFlow", icon = R.drawable.ic_info, subtitle = "Version 0.1.0", onClick = {})
+                    GroupDivider()
+                    ListRow("React Native demo", icon = R.drawable.ic_info, subtitle = "A screen written in JavaScript", onClick = onOpenReactNative)
                 }
             }
             item {
@@ -166,6 +169,6 @@ private fun GroupDivider() {
 @Composable
 private fun AccountScreenPreview() {
     LendFlowTheme {
-        AccountScreen(onSignOut = {})
+        AccountScreen(onSignOut = {}, onOpenReactNative = {})
     }
 }

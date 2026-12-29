@@ -39,12 +39,38 @@ All library versions live in [`gradle/libs.versions.toml`](gradle/libs.versions.
 Requirements: JDK 17 on `JAVA_HOME`, plus Android SDK Platform 37 and Build Tools 36.0.0 installed.
 Android Studio creates `local.properties` (`sdk.dir=...`) automatically. On the command line, create it yourself.
 
+Node 22.13+ is also required, because one demo screen uses React Native ([ADR 0004](docs/ADR/0004-embedded-react-native.md)).
+Install its packages before the first Gradle build or Android Studio sync:
+
+```bash
+npm install
+```
+
 ```bash
 ./gradlew assembleDebug              # build the debug APK
 ./gradlew installDebug               # install on a running emulator/device
 ./gradlew lintDebug                  # Android lint
 ./gradlew connectedDebugAndroidTest  # instrumented UI tests (needs emulator/device)
 ```
+
+### React Native demo screen
+
+Open it from **Account → React Native demo**. Debug builds load the JavaScript from the Metro dev server:
+
+```bash
+npm start                                              # keep running in its own terminal
+adb reverse tcp:8081 tcp:8081                          # let the device reach Metro
+./gradlew installDebug -PreactNativeArchitectures=arm64-v8a  # one CPU architecture, faster build
+```
+
+If the project is on an exFAT drive, builds can fail with "Unable to delete file". Point the build output at an
+internal disk in `local.properties`; APKs then land under that folder instead of `app/build`:
+
+```properties
+lendflow.buildDir=/Users/you/Library/Caches/lendflow-build
+```
+
+Release builds bundle the JavaScript into the APK and don't need Metro.
 
 ## Project layout
 
@@ -69,7 +95,8 @@ app/src/main/java/com/lendflow/
     ├── calculator/        # loan calculator
     ├── apply/             # 3-step application + decision
     ├── payment/           # make a payment / overpay
-    └── notifications/
+    ├── notifications/
+    └── reactnative/       # Activity hosting the React Native demo (JS in index.js and rn/)
 ```
 
 ### Navigation map
